@@ -22,25 +22,8 @@ const sequence = [
   file, description, width, height, view, video: file.endsWith('.mp4')
 }));
 
-// A different little dedication for each photograph or film.
-const notes = {
-  '10.jpeg': 'Liz, you are absolutely beautiful.',
-  '11.jpeg': 'Liz, you make life sweeter.',
-  '02.webp': 'Liz, you glow without trying.',
-  '01.jpeg': 'Liz, the little moments mean so much.',
-  '08.jpeg': 'Liz, you are unforgettable.',
-  '16.mp4': 'Liz, my heart is yours.',
-  '13.jpeg': 'Liz, you make ordinary days special.',
-  '04.jpeg': 'Liz, you are pure elegance.',
-  '14.webp': 'Liz, your happiness makes me smile.',
-  '07.jpeg': 'Liz, those eyes have my heart.',
-  '06.jpeg': 'Liz, the city lights cannot compare.',
-  '15.mp4': 'Liz, I am so proud of you.',
-  '09.jpeg': 'Liz, your smile is my favorite.',
-  '05.webp': 'Liz, you are one of one.',
-  '12.jpeg': 'Liz, you are my favorite view.',
-  '03.jpeg': 'Liz, even sunsets cannot compete.'
-};
+// One dedication stays the same throughout the slideshow.
+const dedicationText = 'For u Lizz';
 
 function limit(low, value, high) { return Math.max(low, Math.min(value, high)); }
 
@@ -152,7 +135,7 @@ function runSlideshow() {
     inscription.className = 'inscription';
     inscription.setAttribute('aria-hidden','true');
     const dedication = document.createElement('span');
-    dedication.textContent = notes[item.file];
+    dedication.textContent = dedicationText;
     inscription.append(dedication);
     const cue = document.createElement('span');
     cue.className = 'start-cue';
@@ -162,7 +145,7 @@ function runSlideshow() {
     const tab = document.createElement('button');
     tab.type = 'button';
     tab.className = 'part';
-    const label = (item.video ? 'Video' : 'Photo') + ' ' + (i+1) + ' of ' + count + ', ' + item.description + ' — ' + notes[item.file];
+    const label = (item.video ? 'Video' : 'Photo') + ' ' + (i+1) + ' of ' + count + ', ' + item.description + ' — ' + dedicationText;
     tab.setAttribute('aria-label',label); tab.title = label;
     tab.addEventListener('click', () => navigate(i));
     tab.addEventListener('keydown', e => {
