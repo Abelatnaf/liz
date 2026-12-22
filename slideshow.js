@@ -81,7 +81,7 @@ function runSlideshow() {
   let elapsed = 0, last = performance.now(), requestId = 0, frameID = 0;
   let rafLayout, idle, press = null, suppressClick = false, messageTimer;
   const duration = () => index === 0 || index === count - 1 ? 6500 : 5400;
-  const source = file => 'photos/' + file;
+  const source = file => file;
   $('total').textContent = num(count);
 
   // A little tactile grain on the paper border. The media itself is untouched.
