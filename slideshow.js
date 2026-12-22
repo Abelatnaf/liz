@@ -22,6 +22,26 @@ const sequence = [
   file, description, width, height, view, video: file.endsWith('.mp4')
 }));
 
+// A different little dedication for each photograph or film.
+const notes = {
+  '10.jpeg': 'Liz, you are absolutely beautiful.',
+  '11.jpeg': 'Liz, you make life sweeter.',
+  '02.webp': 'Liz, you glow without trying.',
+  '01.jpeg': 'Liz, the little moments mean so much.',
+  '08.jpeg': 'Liz, you are unforgettable.',
+  '16.mp4': 'Liz, my heart is yours.',
+  '13.jpeg': 'Liz, you make ordinary days special.',
+  '04.jpeg': 'Liz, you are pure elegance.',
+  '14.webp': 'Liz, your happiness makes me smile.',
+  '07.jpeg': 'Liz, those eyes have my heart.',
+  '06.jpeg': 'Liz, the city lights cannot compare.',
+  '15.mp4': 'Liz, I am so proud of you.',
+  '09.jpeg': 'Liz, your smile is my favorite.',
+  '05.webp': 'Liz, you are one of one.',
+  '12.jpeg': 'Liz, you are my favorite view.',
+  '03.jpeg': 'Liz, even sunsets cannot compete.'
+};
+
 function limit(low, value, high) { return Math.max(low, Math.min(value, high)); }
 
 function frameFor(item, width, height, expanded) {
@@ -31,7 +51,7 @@ function frameFor(item, width, height, expanded) {
   const aspect = turned ? pictureH / item.width : item.width / pictureH;
   const narrow = width < 670;
   const rim = expanded ? 0 : Math.min(limit(6, height * .018, 17), width * .03);
-  const foot = expanded ? 0 : Math.min(limit(28, height * .104, 90),width * .153);
+  const foot = expanded ? Math.min(limit(33, height * .08, 60), width * .17) : Math.min(limit(34, height * .118, 96),width * .17);
   const sideSpace = expanded ? 0 : narrow ? width * (aspect > 1 ? .07 : .116) : Math.min(84, width*.105);
   const maxWidth = width - sideSpace - 2 * rim;
   const maxHeight = height - rim - foot;
@@ -74,7 +94,7 @@ function runSlideshow() {
   const count = sequence.length;
   const num = n => String(n).padStart(2, '0');
   const px = n => n.toFixed(4)+'px';
-  // Start after a deliberate tap so browsers permit the soundtrack to play.
+  // Try sound autoplay. If the browser blocks it, wait for a deliberate tap.
   let index = 0, playing = false, finished = false, sound = true, expanded = false, started = false;
   let musicTicket = 0, musicFailed = false;
   music.volume = .82;
@@ -132,7 +152,7 @@ function runSlideshow() {
     inscription.className = 'inscription';
     inscription.setAttribute('aria-hidden','true');
     const dedication = document.createElement('span');
-    dedication.textContent = 'for Liz ♡';
+    dedication.textContent = notes[item.file];
     inscription.append(dedication);
     const cue = document.createElement('span');
     cue.className = 'start-cue';
@@ -142,7 +162,7 @@ function runSlideshow() {
     const tab = document.createElement('button');
     tab.type = 'button';
     tab.className = 'part';
-    const label = (item.video ? 'Video' : 'Photo') + ' ' + (i+1) + ' of ' + count + ', ' + item.description;
+    const label = (item.video ? 'Video' : 'Photo') + ' ' + (i+1) + ' of ' + count + ', ' + item.description + ' — ' + notes[item.file];
     tab.setAttribute('aria-label',label); tab.title = label;
     tab.addEventListener('click', () => navigate(i));
     tab.addEventListener('keydown', e => {
@@ -321,6 +341,21 @@ function runSlideshow() {
       }
     });
   }
+  function tryAutoplay() {
+    if (started || playing || !sound || musicFailed || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ticket = ++musicTicket;
+    music.muted = false;
+    music.play().then(() => {
+      if (ticket !== musicTicket || started || !sound || document.hidden) {
+        if (!playing) music.pause();
+        return;
+      }
+      playing = true;
+      sync();
+    }).catch(() => {
+      // Browser policy may require a tap. The opening photo's play cue stays visible.
+    });
+  }
   function setExpanded(value) {
     expanded = value;
     album.classList.toggle('expanded',value);
@@ -379,12 +414,12 @@ function runSlideshow() {
     e.preventDefault();
   });
   document.addEventListener('fullscreenchange',()=>setExpanded(Boolean(document.fullscreenElement)));
-  document.addEventListener('visibilitychange',sync);
+  document.addEventListener('visibilitychange',()=> { sync(); if (!document.hidden) tryAutoplay(); });
   window.addEventListener('pagehide',()=>{ music.pause(); if(cards[index].item.video) cards[index].media.pause(); });
   window.addEventListener('pageshow',e=>{if (e.persisted) sync();});
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(()=>fit(true)).observe(stage);
   window.addEventListener('resize',()=>fit(true));
-  fit(true); sync();
+  fit(true); sync(); tryAutoplay();
 }
 
 runSlideshow();
