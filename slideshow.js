@@ -399,7 +399,17 @@ function runSlideshow() {
   document.addEventListener('fullscreenchange',()=>setExpanded(Boolean(document.fullscreenElement)));
   document.addEventListener('visibilitychange',()=> { sync(); if (!document.hidden) tryAutoplay(); });
   window.addEventListener('pagehide',()=>{ music.pause(); if(cards[index].item.video) cards[index].media.pause(); });
-  window.addEventListener('pageshow',e=>{if (e.persisted) sync();});
+  window.addEventListener('pageshow',e=>{if (e.persisted) { sync(); tryAutoplay(); }});
+  // If sound autoplay was blocked, the first real tap/click starts the album
+  // and the soundtrack together. Respect an intentional mute or pause.
+  function startOnInteraction(e) {
+    if (!e.isTrusted || started || playing || !sound || musicFailed || document.hidden) return;
+    if (e.type === 'keydown' && !['ArrowLeft','ArrowRight','Home','End',' '].includes(e.key)) return;
+    playing = true;
+    sync();
+  }
+  document.addEventListener('click', startOnInteraction);
+  document.addEventListener('keydown', startOnInteraction);
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(()=>fit(true)).observe(stage);
   window.addEventListener('resize',()=>fit(true));
   fit(true); sync(); tryAutoplay();
