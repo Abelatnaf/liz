@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#34040e">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>For Liz &#9825;</title>
+  <meta name="description" content="A collection of photographs and films, just for Liz.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="album" aria-label="For Liz" aria-roledescription="slideshow" data-started="false">
+    <div class="silk" aria-hidden="true"></div>
+    <section id="stage" aria-label="Photographs and films">
+      <div id="prints"></div>
+      <div class="message" id="message" hidden role="status"></div>
+    </section>
+    <nav aria-label="Slideshow controls" id="controls">
+      <div class="track" id="track" role="group" aria-label="Go to a slide"></div>
+      <div class="panel">
+        <div class="position" aria-hidden="true">
+          <span id="position">01</span><i></i><span id="total">16</span>
+        </div>
+        <div class="transport">
+          <button type="button" class="tool" id="previous" aria-label="Previous slide" title="Previous (Left arrow)">
+            <span class="skip backward" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="tool play-toggle" id="play" aria-label="Play slideshow" title="Play (Space)">
+            <span class="pause-icon" aria-hidden="true"></span>
+            <span class="play-icon" aria-hidden="true"></span>
+            <span class="again-icon" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="tool" id="next" aria-label="Next slide" title="Next (Right arrow)">
+            <span class="skip" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="utilities">
+          <button type="button" class="tool" id="audio" aria-label="Mute music" aria-pressed="true" title="Mute music (M)">
+            <span class="speaker" aria-hidden="true"><i></i><b></b></span>
+          </button>
+          <button type="button" class="tool" id="full" aria-label="Enter fullscreen" aria-pressed="false" title="Fullscreen (F)">
+            <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <span class="sr-only" id="status" aria-live="off"></span>
+    <audio id="music" src="power-trip.mp3" preload="metadata" loop aria-label="Power Trip by J. Cole featuring Miguel"></audio>
+    <noscript>Please open this file in a browser with JavaScript enabled to play the slideshow.</noscript>
+  </main>
+  <script src="slideshow.js"></script>
+</body>
+</html>
